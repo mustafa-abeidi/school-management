@@ -13,6 +13,7 @@ Expected output:
     The browser is redirected to the login page and the message
     "Registration successful! Please login." is displayed.
 """
+from datetime import datetime
 from time import sleep
 
 from selenium import webdriver
@@ -29,7 +30,7 @@ wait = WebDriverWait(driver, 10)
 
 try:
     driver.maximize_window()
-    email = f"student_1@test.com"
+    email = f"student_{datetime.now():%Y%m%d_%H%M%S}@test.com"
 
     # Step 1: open the registration page
     driver.get(BASE_URL + "/register")

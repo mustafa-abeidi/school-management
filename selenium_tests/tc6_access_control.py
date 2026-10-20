@@ -14,6 +14,7 @@ Expected output:
     "Access denied. Admin privileges required." is displayed.
 """
 
+from datetime import datetime
 from time import sleep
 
 from selenium import webdriver
@@ -30,7 +31,7 @@ wait = WebDriverWait(driver, 10)
 
 try:
     driver.maximize_window()
-    email = f"student_6@test.com"
+    email = f"student_{datetime.now():%Y%m%d_%H%M%S}@test.com"
 
     # Step 1: register and log in as a student
     driver.get(BASE_URL + "/register")

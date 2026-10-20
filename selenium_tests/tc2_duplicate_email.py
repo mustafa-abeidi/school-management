@@ -15,6 +15,7 @@ Expected output:
     "Email already registered" is displayed.
 """
 
+from datetime import datetime
 from time import sleep
 
 from selenium import webdriver
@@ -40,7 +41,7 @@ wait = WebDriverWait(driver, 10)
 
 try:
     driver.maximize_window()
-    email = f"student_2@test.com"
+    email = f"student_{datetime.now():%Y%m%d_%H%M%S}@test.com"
 
     # Step 1: first registration (should succeed)
     register("First Student", email)

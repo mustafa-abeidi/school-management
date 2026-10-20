@@ -15,6 +15,7 @@ Expected output:
     "Invalid email or password" is displayed, and no Logout link appears.
 """
 
+from datetime import datetime
 from time import sleep
 
 from selenium import webdriver
@@ -31,7 +32,7 @@ wait = WebDriverWait(driver, 10)
 
 try:
     driver.maximize_window()
-    email = f"student_3@test.com"
+    email = f"student_{datetime.now():%Y%m%d_%H%M%S}@test.com"
 
     # Step 1: register a student
     driver.get(BASE_URL + "/register")

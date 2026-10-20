@@ -20,6 +20,7 @@ Expected output:
     grade "14.00/20" and status "Admis".
 """
 
+from datetime import datetime
 from time import sleep
 
 from selenium import webdriver
@@ -46,7 +47,7 @@ wait = WebDriverWait(driver, 10)
 
 try:
     driver.maximize_window()
-    email = f"student_5@test.com"
+    email = f"student_{datetime.now():%Y%m%d_%H%M%S}@test.com"
     module = "Selenium Testing"
 
     # Step 1: register a student
