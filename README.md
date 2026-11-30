@@ -143,4 +143,4 @@ A Flask-based web application for managing student grades and absences with role
 - Admin credentials are hardcoded for simplicity
 - Risk thresholds can be configured in the database
 
-- Pipeline test run 1
+- Final Project Pipeline Demo
