@@ -141,4 +141,6 @@ A Flask-based web application for managing student grades and absences with role
 - All styling is custom CSS without external frameworks
 - The database is automatically initialized when the app starts
 - Admin credentials are hardcoded for simplicity
-- Risk thresholds can be configured in the database 
+- Risk thresholds can be configured in the database
+
+- Pipeline test run 1
