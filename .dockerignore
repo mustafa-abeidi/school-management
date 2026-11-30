@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+*.db
+demo
+terraform
+ansible
+selenium_tests
+Jenkinsfile
+Dockerfile

@@ -29,7 +29,9 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 BASE_URL = "http://localhost:5000"
-PAUSE = 2  # seconds to pause between steps so you can watch the browser
+import os
+from browser import create_driver
+PAUSE = int(os.environ.get("PAUSE", "2"))
 
 from selenium.webdriver.support.ui import Select
 
@@ -42,7 +44,7 @@ def login(username, password):
     driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
 
 
-driver = webdriver.Chrome()
+driver = create_driver()
 wait = WebDriverWait(driver, 10)
 
 try:

@@ -1,0 +1,12 @@
+---
+- name: Automate Kubernetes Web Deployment on ansible-node2
+  hosts: test
+  become: true
+  tasks:
+    - name: Transfer and execute Kubernetes deployment script
+      script: "deploy-k8s-app.sh {{ docker_image }}"
+      register: script_output
+
+    - name: Output Kubernetes deployment logs
+      debug:
+        msg: "{{ script_output.stdout_lines }}"

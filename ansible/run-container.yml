@@ -1,0 +1,22 @@
+---
+- name: Run School Management Container on Terraform Server
+  hosts: web
+  become: true
+  tasks:
+    - name: Pull application image from Docker Hub
+      command: "docker pull {{ docker_image }}"
+
+    - name: Remove any previous container
+      shell: docker rm -f school-app || true
+
+    - name: Run application container on port 80
+      command: "docker run -d --name school-app --restart unless-stopped -p 80:80 {{ docker_image }}"
+
+    - name: Check running container
+      command: docker ps --filter name=school-app
+      register: ps_out
+      changed_when: false
+
+    - name: Print running container status
+      debug:
+        msg: "{{ ps_out.stdout_lines }}"

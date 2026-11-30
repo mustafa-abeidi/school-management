@@ -1,0 +1,32 @@
+---
+- name: Configure Terraform Server with Docker
+  hosts: web
+  become: true
+  tasks:
+    - name: Update apt cache and install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: true
+        lock_timeout: 180
+
+    - name: Ensure Docker service is started and enabled
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add ubuntu user to docker group
+      user:
+        name: ubuntu
+        groups: docker
+        append: true
+
+    - name: Verify Docker installation
+      command: docker --version
+      register: docker_ver
+      changed_when: false
+
+    - name: Print Docker version
+      debug:
+        msg: "{{ docker_ver.stdout }}"
